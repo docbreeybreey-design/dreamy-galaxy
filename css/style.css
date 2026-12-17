@@ -1,0 +1,982 @@
+/* GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+    background: #050014;
+    color: white;
+}
+
+
+/* MAIN UNIVERSE */
+
+.universe {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 50%, #24105c 0%, transparent 35%),
+        radial-gradient(circle at 20% 20%, #180b45, transparent 40%),
+        linear-gradient(135deg, #050014, #10052e, #03000c);
+}
+
+
+/* STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 80% 20%, #d8b4ff, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(2px 2px at 30% 80%, #a78bfa, transparent),
+        radial-gradient(3px 3px at 90% 60%, white, transparent);
+
+    background-size: 250px 250px;
+
+    animation: starMovement 30s linear infinite;
+}
+
+@keyframes starMovement {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-250px);
+    }
+}
+
+
+/* PORTAL CONTAINER */
+
+.portal-container {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: portalFloat 5s ease-in-out infinite;
+}
+
+@keyframes portalFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+
+/* PORTAL RINGS */
+
+.portal {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+
+.portal-outer {
+    width: 390px;
+    height: 390px;
+
+    border-top-color: #d946ef;
+    border-right-color: #8b5cf6;
+
+    box-shadow: 0 0 30px #c026d3;
+
+    animation: rotatePortal 8s linear infinite;
+}
+
+.portal-middle {
+    width: 330px;
+    height: 330px;
+
+    border-bottom-color: #38bdf8;
+    border-left-color: #c084fc;
+
+    box-shadow: 0 0 35px #7c3aed;
+
+    animation: rotatePortal 5s linear infinite reverse;
+}
+
+.portal-inner {
+    width: 270px;
+    height: 270px;
+
+    border-top-color: #f0abfc;
+    border-bottom-color: #818cf8;
+
+    box-shadow: 0 0 45px #a855f7;
+
+    animation: rotatePortal 4s linear infinite;
+}
+
+@keyframes rotatePortal {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* PORTAL CORE */
+
+.portal-core {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 55px;
+
+    background:
+        radial-gradient(circle, #c084fc, #6d28d9, #16052f);
+
+    box-shadow:
+        0 0 35px #c084fc,
+        0 0 80px #9333ea,
+        inset 0 0 35px #e879f9;
+
+    animation: coreGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes coreGlow {
+    from {
+        transform: scale(0.95);
+        box-shadow: 0 0 30px #c084fc, 0 0 60px #9333ea;
+    }
+
+    to {
+        transform: scale(1.08);
+        box-shadow: 0 0 55px #e879f9, 0 0 100px #7c3aed;
+    }
+}
+
+
+/* TEXT CONTENT */
+
+.content {
+    position: absolute;
+    z-index: 10;
+
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    padding: 15px 20px;
+
+    text-align: center;
+    margin-top: 0;
+}
+.subtitle {
+    color: #d8b4fe;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #e879f9, #818cf8, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.description {
+    max-width: 430px;
+    margin: 18px auto 25px;
+    color: #c4b5fd;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* PORTAL BUTTON */
+
+button {
+    padding: 15px 35px;
+    border: 1px solid #d8b4fe;
+    border-radius: 50px;
+
+    background: linear-gradient(90deg, #9333ea, #6d28d9);
+
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 25px #9333ea;
+
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 45px #c084fc;
+}
+
+.hint {
+    margin-top: 18px;
+    color: #a78bfa;
+    font-size: 12px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .portal-container {
+        width: 300px;
+        height: 300px;
+        top: 40px;
+    }
+
+    .portal-outer {
+        width: 280px;
+        height: 280px;
+    }
+
+    .portal-middle {
+        width: 235px;
+        height: 235px;
+    }
+
+    .portal-inner {
+        width: 190px;
+        height: 190px;
+    }
+
+    .portal-core {
+        width: 135px;
+        height: 135px;
+        font-size: 40px;
+    }
+
+    .content {
+    bottom: 15px;
+    margin-top: 0;
+    padding: 12px;
+}
+
+    h1 {
+        font-size: 43px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+}
+
+
+/* =================================
+   ORBITING PLANETS 🪐
+================================= */
+
+.planet-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(216, 180, 254, 0.25);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.orbit-one {
+    width: 520px;
+    height: 520px;
+    animation: orbitRotation 14s linear infinite;
+}
+
+.orbit-two {
+    width: 620px;
+    height: 620px;
+    animation: orbitRotation 22s linear infinite reverse;
+}
+
+.orbit-three {
+    width: 730px;
+    height: 730px;
+    animation: orbitRotation 30s linear infinite;
+}
+
+
+/* PLANETS */
+
+.planet {
+    position: absolute;
+    top: 50%;
+    left: 0;
+
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+
+    box-shadow:
+        0 0 15px currentColor,
+        0 0 30px currentColor;
+}
+
+.planet-one {
+    width: 24px;
+    height: 24px;
+    color: #f472b6;
+    background: radial-gradient(circle at 30% 30%, #fff, #f472b6, #9d174d);
+}
+
+.planet-two {
+    width: 32px;
+    height: 32px;
+    color: #38bdf8;
+    background: radial-gradient(circle at 30% 30%, #fff, #38bdf8, #1d4ed8);
+}
+
+.planet-three {
+    width: 18px;
+    height: 18px;
+    color: #facc15;
+    background: radial-gradient(circle at 30% 30%, #fff, #facc15, #ca8a04);
+}
+
+
+/* ORBIT ANIMATION */
+
+@keyframes orbitRotation {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+/* MOBILE PLANETS */
+
+@media (max-width: 600px) {
+
+    .orbit-one {
+        width: 380px;
+        height: 380px;
+    }
+
+    .orbit-two {
+        width: 440px;
+        height: 440px;
+    }
+
+    .orbit-three {
+        width: 500px;
+        height: 500px;
+    }
+
+}
+
+
+/* =================================
+   MAGICAL NEBULA CLOUDS 🌌
+================================= */
+
+.nebula-cloud {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 1;
+
+    animation: nebulaDrift 12s ease-in-out infinite alternate;
+}
+
+.nebula-purple {
+    background: #9333ea;
+    top: 5%;
+    left: 5%;
+}
+
+.nebula-pink {
+    background: #ec4899;
+    bottom: 5%;
+    right: 5%;
+    animation-delay: 3s;
+}
+
+.nebula-blue {
+    background: #2563eb;
+    top: 35%;
+    right: 20%;
+    animation-delay: 6s;
+}
+
+@keyframes nebulaDrift {
+    0% {
+        transform: translate(0, 0) scale(0.9);
+    }
+
+    50% {
+        transform: translate(70px, -40px) scale(1.2);
+    }
+
+    100% {
+        transform: translate(-50px, 60px) scale(1);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .nebula-cloud {
+        width: 220px;
+        height: 220px;
+        filter: blur(55px);
+    }
+}
+
+
+
+/* =================================
+   MAGICAL CURSOR STARDUST ✨
+================================= */
+
+.cursor-star {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+
+    color: #e9d5ff;
+    font-size: 18px;
+
+    text-shadow:
+        0 0 8px #c084fc,
+        0 0 18px #a855f7;
+
+    animation: cursorSparkle 1s ease-out forwards;
+}
+
+@keyframes cursorSparkle {
+
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(
+            calc(-50% + var(--drift-x)),
+            calc(-50% + var(--drift-y))
+        ) scale(0) rotate(180deg);
+    }
+
+}
+
+
+/* =====================================
+   NEW GALAXY DESTINATION 🌌
+===================================== */
+
+.galaxy-destination {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 25px;
+
+    background:
+        radial-gradient(circle at 50% 40%, #581c87, transparent 35%),
+        radial-gradient(circle at 20% 80%, #312e81, transparent 40%),
+        linear-gradient(135deg, #030014, #17052e, #020617);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.galaxy-destination.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.destination-title {
+    font-size: clamp(38px, 7vw, 75px);
+    font-weight: 800;
+
+    background: linear-gradient(
+        90deg,
+        #f0abfc,
+        #818cf8,
+        #38bdf8
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    margin-bottom: 20px;
+}
+
+.destination-description {
+    color: #ddd6fe;
+    font-size: 16px;
+    max-width: 450px;
+    line-height: 1.8;
+}
+
+.destination-icon {
+    font-size: 75px;
+    margin-bottom: 25px;
+
+    animation: destinationFloat 3s ease-in-out infinite;
+}
+
+@keyframes destinationFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+.return-button {
+    margin-top: 35px;
+    padding: 14px 32px;
+    border-radius: 40px;
+
+    border: 1px solid #c084fc;
+    background: rgba(147, 51, 234, 0.3);
+
+    color: white;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.return-button:hover {
+    background: #9333ea;
+    box-shadow: 0 0 30px #9333ea;
+    transform: translateY(-4px);
+}
+
+
+/* =====================================
+   INTERACTIVE GALAXY DESTINATIONS 🪐
+===================================== */
+
+.world-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-top: 40px;
+}
+
+.world-card {
+    width: 150px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.world-card:hover {
+    transform: translateY(-15px) scale(1.08);
+}
+
+.world-orb {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+
+    position: relative;
+
+    box-shadow:
+        0 0 25px currentColor,
+        0 0 55px currentColor;
+
+    animation: worldFloat 4s ease-in-out infinite;
+}
+
+.world-pink {
+    color: #ec4899;
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fce7f3,
+        #ec4899,
+        #831843
+    );
+}
+
+.world-blue {
+    color: #38bdf8;
+    background: radial-gradient(
+        circle at 30% 25%,
+        #e0f2fe,
+        #0284c7,
+        #172554
+    );
+
+    animation-delay: 1s;
+}
+
+.world-gold {
+    color: #facc15;
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fef9c3,
+        #eab308,
+        #78350f
+    );
+
+    animation-delay: 2s;
+}
+
+.world-name {
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.world-label {
+    color: #c4b5fd;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+@keyframes worldFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .world-grid {
+        gap: 20px;
+    }
+
+    .world-card {
+        width: 115px;
+    }
+
+    .world-orb {
+        width: 75px;
+        height: 75px;
+    }
+}
+
+
+
+/* =====================================
+   MAGICAL PLANETARY RINGS 🪐
+===================================== */
+
+.world-orb {
+    position: relative;
+    isolation: isolate;
+}
+
+/* PLANET RINGS */
+
+.world-orb::after {
+    content: "";
+    position: absolute;
+
+    width: 145%;
+    height: 45%;
+
+    top: 27%;
+    left: -22.5%;
+
+    border: 3px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+
+    transform: rotate(-25deg);
+
+    box-shadow:
+        0 0 8px currentColor,
+        0 0 18px currentColor;
+
+    animation: planetRing 5s linear infinite;
+
+    pointer-events: none;
+}
+
+/* DIFFERENT RING COLOURS */
+
+.world-pink::after {
+    border-color: #f9a8d4;
+}
+
+.world-blue::after {
+    border-color: #7dd3fc;
+    animation-delay: 1s;
+}
+
+.world-gold::after {
+    border-color: #fde68a;
+    animation-delay: 2s;
+}
+
+/* RING ANIMATION */
+
+@keyframes planetRing {
+
+    0% {
+        transform: rotate(-25deg) scale(0.95);
+    }
+
+    50% {
+        transform: rotate(25deg) scale(1.05);
+    }
+
+    100% {
+        transform: rotate(-25deg) scale(0.95);
+    }
+
+}
+
+/* HOVER EFFECT */
+
+.world-card:hover .world-orb::after {
+    box-shadow:
+        0 0 15px currentColor,
+        0 0 30px currentColor,
+        0 0 45px currentColor;
+}
+
+
+/* =====================================
+   PLANET INFORMATION PANELS 🪐
+===================================== */
+
+.planet-info {
+    width: min(90%, 520px);
+    margin: 25px auto 0;
+    padding: 25px;
+
+    border: 1px solid rgba(216, 180, 254, 0.4);
+    border-radius: 22px;
+
+    background: rgba(30, 15, 65, 0.65);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 25px rgba(168, 85, 247, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.03);
+
+    animation: infoAppear 0.7s ease forwards;
+}
+
+.planet-info h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+    color: #f0abfc;
+}
+
+.planet-info p {
+    color: #ddd6fe;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.planet-stat {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    color: #e9d5ff;
+    font-size: 13px;
+}
+
+.planet-stat strong {
+    color: white;
+}
+
+@keyframes infoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .planet-info {
+        padding: 18px;
+    }
+
+    .planet-info h2 {
+        font-size: 21px;
+    }
+
+    .planet-stat {
+        font-size: 11px;
+    }
+}
+
+
+/* =================================
+   DREAMY GALAXY RESPONSIVENESS 📱
+================================= */
+
+.galaxy-destination {
+    min-height: 100vh;
+    height: auto;
+    overflow-y: auto;
+    padding: 70px 20px 45px;
+    box-sizing: border-box;
+}
+
+.world-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.world-card {
+    max-width: 220px;
+}
+
+.planet-info {
+    width: min(520px, 90%);
+    margin: 25px auto;
+    box-sizing: border-box;
+}
+
+.return-button {
+    margin: 25px auto;
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+
+    .destination-title {
+        font-size: 38px;
+    }
+
+    .destination-description {
+        font-size: 15px;
+        line-height: 1.8;
+        max-width: 90%;
+        margin: auto;
+    }
+
+    .world-grid {
+        gap: 18px;
+    }
+
+    .world-card {
+        width: 180px;
+    }
+
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 480px) {
+
+    .galaxy-destination {
+        padding: 65px 15px 35px;
+    }
+
+    .destination-icon {
+        font-size: 55px;
+    }
+
+    .destination-title {
+        font-size: 30px;
+    }
+
+    .destination-description {
+        font-size: 14px;
+    }
+
+    .world-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .world-card {
+        width: 85%;
+        max-width: 280px;
+    }
+
+    .planet-info {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .planet-stat {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .return-button {
+        max-width: 100%;
+        font-size: 12px;
+        padding: 13px 18px;
+    }
+
+}
